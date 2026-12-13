@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "nodemon",
     "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --external:fastify --external:@fastify/* --external:pg --external:zod --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --outfile=dist/server.js",
-    "vercel-build": "esbuild api/index.ts --bundle --platform=node --format=esm --target=node22 --external:fastify --external:@fastify/* --external:pg --external:zod --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --outfile=api/index.mjs",
+    "vercel-build": "esbuild src/vercel-entry.ts --bundle --platform=node --format=esm --target=node22 --external:fastify --external:@fastify/* --external:pg --external:zod --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --outfile=api/index.mjs",
     "build:triggers": "esbuild src/triggers/pre-signup.ts src/triggers/post-confirmation.ts --bundle --platform=node --format=esm --target=node22 --out-extension:.js=.mjs --outdir=dist-triggers",
     "build:lambda": "esbuild src/lambda.ts --bundle --platform=node --format=esm --target=node22 --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --outfile=dist-lambda/index.mjs",
     "start": "node dist/server.js",
