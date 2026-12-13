@@ -3,7 +3,47 @@ export interface ChatTurn {
   content: string;
 }
 
-export function getEventraReply(query: string, history: ChatTurn[] = []): string {
+export async function getEventraReply(query: string, history: ChatTurn[] = []): Promise<string> {
+  const apiKey = import.meta.env.VITE_GROQ_API_KEY as string | undefined;
+  const model = (import.meta.env.VITE_GROQ_MODEL as string | undefined) || 'qwen/qwen3.8-27b';
+
+  if (apiKey) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are Eventra AI, the assistant for Eventra (Gate Pass), an AI-powered campus event management and smart entry platform built on AWS (Cognito, API Gateway, Lambda, DynamoDB, KMS Ed25519 QR signing, Amazon SES, Amazon Textract) and Fastify TypeScript. Answer concisely, accurately, and helpfully.',
+            },
+            ...history.slice(-8).map((m) => ({ role: m.role, content: m.content })),
+            { role: 'user', content: query },
+          ],
+          temperature: 0.6,
+          max_tokens: 512,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const text = data?.choices?.[0]?.message?.content?.trim();
+        if (text) return text;
+      }
+    } catch {
+      // Fall back to local Eventra knowledge responder
+    }
+  }
+
+  return getLocalEventraReply(query, history);
+}
+
+function getLocalEventraReply(query: string, history: ChatTurn[] = []): string {
   const q = query.toLowerCase().trim();
 
   if (/^(hi|hello|hey|yo|hola|good\s+(morning|afternoon|evening))\b/.test(q)) {

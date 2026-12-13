@@ -155,7 +155,7 @@ export function ChatInterface() {
 
     try {
       await new Promise(resolve => setTimeout(resolve, 250))
-      const reply = getEventraReply(userMsg.content || pendingAttachment?.name || '', messages)
+      const reply = await getEventraReply(userMsg.content || pendingAttachment?.name || '', messages)
       addMessage(sid, {
         id: generateId(),
         role: 'assistant',
