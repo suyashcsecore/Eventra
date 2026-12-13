@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://eventra-backend-kuxl.onrender.com/api/:path*"
+    },
+    {
+      "source": "/((?!api|elabs|images|fonts|assets|bakery\\.html).*)",
+      "destination": "/index.html"
     }
   ]
 }
