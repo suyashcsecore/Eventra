@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://eventra-backend-kuxl.onrender.com/api/:path*"
+    }
+  ]
+}
