@@ -21,7 +21,7 @@ export function UpcomingEventsModal({ open, onClose }: UpcomingEventsModalProps)
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Upcoming Events — E-Labs Registration System"
+      aria-label="Upcoming Events — Eventra Registration System"
       style={{
         position: 'fixed',
         inset: 0,
@@ -53,7 +53,7 @@ export function UpcomingEventsModal({ open, onClose }: UpcomingEventsModalProps)
       </button>
       <iframe
         src="/elabs/index.html"
-        title="E-Labs Registration System"
+        title="Eventra Registration System"
         style={{
           width: '100%',
           height: '100%',

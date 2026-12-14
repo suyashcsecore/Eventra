@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <g stroke="#ff8a30" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+    <path d="M92 133a42 42 0 1 1 72 0c-8 9-12 17-13 28h-46c-1-11-5-19-13-28Z"/>
+    <path d="M106 176h44m-40 15h36m-29 15h22M128 19v18m-64 9 13 13m-32 48h18m130 0h18m-31-48 13-13"/>
+    <path d="M111 111c5-13 16-20 29-20"/>
+  </g>
+  <text x="128" y="244" text-anchor="middle" fill="#ff8a30" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700">Eventra</text>
+</svg>
