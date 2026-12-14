@@ -121,8 +121,8 @@
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Serverless gate flow stack** — readme_gate_flow, docs_database_database_design_dynamodb_single_table, docs_security_security_cognito_identity_derivation, docs_security_security_ticket_signing, docs_architecture_aws_architecture_ses [EXTRACTED 0.85]
-- **Poster-to-event pipeline ports** — backend_src_modules_poster_ai_readme_module, backend_src_modules_poster_ai_readme_ocrengine, backend_src_modules_poster_ai_readme_fieldextractor, backend_src_modules_poster_ai_readme_confirmedeventupdater [EXTRACTED 0.95]
+- **Serverless gate flow stack** - readme_gate_flow, docs_database_database_design_dynamodb_single_table, docs_security_security_cognito_identity_derivation, docs_security_security_ticket_signing, docs_architecture_aws_architecture_ses [EXTRACTED 0.85]
+- **Poster-to-event pipeline ports** - backend_src_modules_poster_ai_readme_module, backend_src_modules_poster_ai_readme_ocrengine, backend_src_modules_poster_ai_readme_fieldextractor, backend_src_modules_poster_ai_readme_confirmedeventupdater [EXTRACTED 0.95]
 
 ## Communities (81 total, 0 thin omitted)
 

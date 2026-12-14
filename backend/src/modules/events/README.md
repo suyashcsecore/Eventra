@@ -1,4 +1,4 @@
-# Module 03 — Event Management & Publishing
+# Module 03 - Event Management & Publishing
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

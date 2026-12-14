@@ -1,4 +1,4 @@
-# Module 02 — Organizer Profiles & Social Networking
+# Module 02 - Organizer Profiles & Social Networking
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

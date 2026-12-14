@@ -1,4 +1,4 @@
-# Module 06 — Smart Gate Management & Attendance
+# Module 06 - Smart Gate Management & Attendance
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

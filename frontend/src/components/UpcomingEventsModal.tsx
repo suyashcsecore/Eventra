@@ -21,7 +21,7 @@ export function UpcomingEventsModal({ open, onClose }: UpcomingEventsModalProps)
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Upcoming Events — E-Labs Registration System"
+      aria-label="Upcoming Events - E-Labs Registration System"
       style={{
         position: 'fixed',
         inset: 0,

@@ -1,10 +1,10 @@
-# Eventra — Campus Events & Smart Entry Platform
+# Eventra - Campus Events & Smart Entry Platform
 
 - **Live App:** https://eventra-phi-eight.vercel.app
 
 ## Project Summary
 
-Eventra is an intelligent campus event management and smart entry platform designed to streamline the entire event lifecycle—from AI-powered poster-to-event creation and event discovery to KMS-signed QR ticketing, offline-capable gate scanning, live communication, a per-event AI assistant, analytics, and administration. It combines a React 19 + TypeScript web frontend, a Fastify 5 modular monolith backend, an offline-capable GatePass PWA workspace, and an AWS serverless gate-entry pipeline.
+Eventra is an intelligent campus event management and smart entry platform designed to streamline the entire event lifecycle-from AI-powered poster-to-event creation and event discovery to KMS-signed QR ticketing, offline-capable gate scanning, live communication, a per-event AI assistant, analytics, and administration. It combines a React 19 + TypeScript web frontend, a Fastify 5 modular monolith backend, an offline-capable GatePass PWA workspace, and an AWS serverless gate-entry pipeline.
 
 ---
 
@@ -132,15 +132,15 @@ Details: [`backend/README.md`](backend/README.md), [`docs/development/ENVIRONMEN
 ## GatePass Workspace (`gatepass/`) & Infrastructure (`infrastructure/`)
 
 - **`gatepass/`:** npm workspace containing:
-  - `web/` — Organizer and attendee web client
-  - `scanner/` — Offline-capable gate scanner PWA
-  - `ui/` — Shared UI components
-  - `integration/` — End-to-end integration tests
+  - `web/` - Organizer and attendee web client
+  - `scanner/` - Offline-capable gate scanner PWA
+  - `ui/` - Shared UI components
+  - `integration/` - End-to-end integration tests
 - **`infrastructure/`:**
-  - `database/migrations/` — `0001_init.sql` (core schema) and `0002_vector.sql` (pgvector embeddings)
-  - `aws/policies/` — `api-task-role.policy.template.json` and `ticket-signing-key.kms-policy.template.json`
-  - `sam/` — `template.yaml` and [`infrastructure/sam/README.md`](infrastructure/sam/README.md)
-  - `docker-compose.yml` — Local PostgreSQL setup
+  - `database/migrations/` - `0001_init.sql` (core schema) and `0002_vector.sql` (pgvector embeddings)
+  - `aws/policies/` - `api-task-role.policy.template.json` and `ticket-signing-key.kms-policy.template.json`
+  - `sam/` - `template.yaml` and [`infrastructure/sam/README.md`](infrastructure/sam/README.md)
+  - `docker-compose.yml` - Local PostgreSQL setup
 
 ---
 

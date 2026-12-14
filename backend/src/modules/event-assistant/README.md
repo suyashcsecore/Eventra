@@ -1,4 +1,4 @@
-# Module 08 — Event-Specific AI Assistant & Knowledge Base
+# Module 08 - Event-Specific AI Assistant & Knowledge Base
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

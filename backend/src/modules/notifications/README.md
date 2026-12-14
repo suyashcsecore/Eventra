@@ -1,4 +1,4 @@
-# Module 07 — Event Communication & Notifications
+# Module 07 - Event Communication & Notifications
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

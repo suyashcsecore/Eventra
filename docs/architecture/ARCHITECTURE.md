@@ -26,7 +26,7 @@
 | `backend/src/shared` | `AppError`, route spec types, shared types and zod primitives, QR token codec, AWS adapters | Import module code |
 | `backend/src/database` | `Db` port and the `pg` implementation | Hold SQL for a specific module |
 | `gatepass/` | npm workspace: `web`, `scanner`, `ui`, `integration`; consumes the HTTP API only | Import backend server code (only shared schemas) |
-| `frontend/` | Reserved for the future UI (currently empty) | — |
+| `frontend/` | Reserved for the future UI (currently empty) | - |
 | `backend/src/config` | Environment schema; fail-fast | Hold secrets |
 
 Dependency direction: `shared`, `config`, `database` ← `modules/*` ← `middleware`, `app.ts` ← `server.ts`, `lambda.ts`. `npm run check:cycles` (in `backend/`) enforces no cycles.
@@ -68,11 +68,11 @@ Live rooms (Module 07) use WebSocket frames (`message`, `question`, `poll`, `mod
 | --- | --- | --- |
 | Modular monolith | One team, strong transactional needs (capacity, scans), simple ops | A module needs independent scaling (likely `poster-ai` workers first) |
 | PostgreSQL, not DynamoDB | Atomic capacity updates, composite FKs for isolation, relational analytics | Write volume exceeds a single primary |
-| Contracts in each module's `schemas.ts` | OpenAPI is generated from them; clients consume the generated documents | — |
+| Contracts in each module's `schemas.ts` | OpenAPI is generated from them; clients consume the generated documents | - |
 | Ed25519 signed QR tokens, verify with public keys | Scanners can verify offline without holding a secret | Browser support for Ed25519 WebCrypto is insufficient on target devices |
-| Route specs as data, OpenAPI generated | One source of truth for routing, auth, validation, docs | — |
+| Route specs as data, OpenAPI generated | One source of truth for routing, auth, validation, docs | - |
 | Fastify + zod, no ORM | Few dependencies; SQL stays visible for concurrency-critical statements | Query volume makes a query builder worthwhile |
-| `it.todo` for unbuilt behaviour | Green tests must mean verified behaviour | — |
+| `it.todo` for unbuilt behaviour | Green tests must mean verified behaviour | - |
 
 ## Known gaps
 

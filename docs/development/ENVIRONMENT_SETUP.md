@@ -56,9 +56,9 @@ Nothing to configure yet. When infrastructure exists, use SSO/role-based credent
 
 ## Troubleshooting
 
-- `Invalid configuration: COLLEGE_EMAIL_DOMAINS` — set it in `.env`.
-- OpenAPI test fails — run `npm run openapi` and commit the output.
-- Cycle check fails — `madge` prints the cycle; move shared types down to `backend/src/shared/types.ts`.
+- `Invalid configuration: COLLEGE_EMAIL_DOMAINS` - set it in `.env`.
+- OpenAPI test fails - run `npm run openapi` and commit the output.
+- Cycle check fails - `madge` prints the cycle; move shared types down to `backend/src/shared/types.ts`.
 
 ## Serverless gate flow: extra variables and test setup
 
