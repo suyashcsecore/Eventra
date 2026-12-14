@@ -10,13 +10,13 @@ Eventra is an intelligent campus event management and smart entry platform desig
 
 ## Repository Layout
 
-```text
-frontend/        React 19 + TypeScript + Vite 6 web application (Eventra UI, Home Showcase, AI Chatbot)
-backend/         Fastify 5 modular monolith (TypeScript, Node >= 22): src/, tests/, scripts/
-gatepass/        npm workspace: web (organizer/attendee app), scanner (gate PWA), ui, integration
-docs/            architecture, modules, api (OpenAPI), database, security, development
-infrastructure/  database (SQL migrations), aws (policy templates), sam (Lambda), deployment, docker-compose.yml
-```
+| Directory | Description |
+| --- | --- |
+| `frontend/` | React 19 + TypeScript + Vite 6 web application (Eventra UI, Home Showcase, AI Chatbot) |
+| `backend/` | Fastify 5 modular monolith (TypeScript, Node >= 22): `src/`, `tests/`, `scripts/` |
+| `gatepass/` | npm workspace: `web` (organizer/attendee app), `scanner` (gate PWA), `ui`, `integration` |
+| `docs/` | Architecture, modules, API (OpenAPI), database, security, and development guides |
+| `infrastructure/` | SQL migrations, AWS IAM policy templates, SAM Lambda templates, deployment configs, `docker-compose.yml` |
 
 ---
 
