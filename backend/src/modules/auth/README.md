@@ -1,4 +1,4 @@
-# Module 01 — Authentication & Role Management
+# Module 01 - Authentication & Role Management
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

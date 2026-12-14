@@ -59,7 +59,7 @@ Limit: nothing prevents a rooted device from lying about its own offline decisio
 
 ## Offline synchronisation and the limits of duplicate detection
 
-Offline scanners verify signature, expiry and event locally and queue scans with client-generated `scanId` (idempotent upload; replays are harmless — tested at the DB level).
+Offline scanners verify signature, expiry and event locally and queue scans with client-generated `scanId` (idempotent upload; replays are harmless - tested at the DB level).
 
 **What cannot be guaranteed when multiple gates are offline:**
 
@@ -86,7 +86,7 @@ Presigned S3 PUT limited to JPEG/PNG/PDF (logos: JPEG/PNG), size ≤ 10 MB (2 MB
 
 ## Rate limiting
 
-Global per-IP limit plus per-route limits on credential, enrolment and assistant endpoints (tested; in-memory store, so limits are per API instance — move to a shared store or WAF rules before running multiple tasks). `trustProxy` is off by default; enable only behind the load balancer so client IPs are not spoofable. Authenticated per-user limits are a planned refinement.
+Global per-IP limit plus per-route limits on credential, enrolment and assistant endpoints (tested; in-memory store, so limits are per API instance - move to a shared store or WAF rules before running multiple tasks). `trustProxy` is off by default; enable only behind the load balancer so client IPs are not spoofable. Authenticated per-user limits are a planned refinement.
 
 ## Audit logging
 

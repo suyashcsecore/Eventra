@@ -1,4 +1,4 @@
-# Module 10 — Administration & Moderation
+# Module 10 - Administration & Moderation
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

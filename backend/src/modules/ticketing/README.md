@@ -1,4 +1,4 @@
-# Module 05 — Registration & Smart QR Ticketing
+# Module 05 - Registration & Smart QR Ticketing
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

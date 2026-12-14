@@ -1,4 +1,4 @@
-# Module 09 — Dashboards & Analytics
+# Module 09 - Dashboards & Analytics
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

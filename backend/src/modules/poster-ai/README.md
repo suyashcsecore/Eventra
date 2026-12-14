@@ -1,4 +1,4 @@
-# Module 04 — AI Poster Scanner & Automatic Event Creation
+# Module 04 - AI Poster Scanner & Automatic Event Creation
 
 **Runs inside:** the modular monolith (`backend/`), not as a separate deployable.
 

@@ -1,4 +1,4 @@
-﻿.chatbot-root {
+.chatbot-root {
 
 
 &,
@@ -57,7 +57,7 @@ html, body, #root {
 
 
 
-/* â”€â”€â”€ App Layout â”€â”€â”€ */
+/* --- App Layout --- */
 .app {
   display: flex;
   height: 100vh;
@@ -65,7 +65,7 @@ html, body, #root {
   overflow: hidden;
 }
 
-/* â”€â”€â”€ Sidebar â”€â”€â”€ */
+/* --- Sidebar --- */
 .sidebar {
   width: 260px;
   min-width: 260px;
@@ -285,7 +285,7 @@ html, body, #root {
   color: #ef4444;
 }
 
-/* â”€â”€â”€ Main Area â”€â”€â”€ */
+/* --- Main Area --- */
 .main-area {
   flex: 1;
   display: flex;
@@ -295,7 +295,7 @@ html, body, #root {
   position: relative;
 }
 
-/* â”€â”€â”€ Header â”€â”€â”€ */
+/* --- Header --- */
 .header {
   display: flex;
   align-items: center;
@@ -364,7 +364,7 @@ html, body, #root {
   color: var(--text-primary);
 }
 
-/* â”€â”€â”€ Chat Container â”€â”€â”€ */
+/* --- Chat Container --- */
 .chat-container {
   flex: 1;
   display: flex;
@@ -389,7 +389,7 @@ html, body, #root {
   border-radius: 3px;
 }
 
-/* â”€â”€â”€ Welcome â”€â”€â”€ */
+/* --- Welcome --- */
 .welcome-message {
   text-align: center;
   padding: 0 2rem;
@@ -446,7 +446,7 @@ html, body, #root {
   border-color: var(--border-hover);
 }
 
-/* â”€â”€â”€ Messages â”€â”€â”€ */
+/* --- Messages --- */
 .message {
   display: flex;
   gap: 0.75rem;
@@ -511,7 +511,7 @@ html, body, #root {
   line-height: 1.7;
 }
 
-/* â”€â”€â”€ Markdown Typography â”€â”€â”€ */
+/* --- Markdown Typography --- */
 .md-p {
   margin-bottom: 0.75rem;
   line-height: 1.75;
@@ -673,7 +673,7 @@ html, body, #root {
   40% { transform: scale(1); opacity: 1; }
 }
 
-/* â”€â”€â”€ Input Area â”€â”€â”€ */
+/* --- Input Area --- */
 .chat-input-container {
   padding: 0.75rem 1.5rem 1.25rem;
   display: flex;
@@ -785,7 +785,7 @@ html, body, #root {
   cursor: not-allowed;
 }
 
-/* â”€â”€â”€ Attachment Pill â”€â”€â”€ */
+/* --- Attachment Pill --- */
 .attachment-pill {
   display: flex;
   align-items: center;
@@ -850,7 +850,7 @@ html, body, #root {
   color: var(--text-muted);
 }
 
-/* â”€â”€â”€ Resume Analyzer â”€â”€â”€ */
+/* --- Resume Analyzer --- */
 .analyzer-container,
 .builder-container {
   width: 100%;
@@ -1093,7 +1093,7 @@ html, body, #root {
   color: #22c55e;
 }
 
-/* â”€â”€â”€ Resume Builder â”€â”€â”€ */
+/* --- Resume Builder --- */
 .builder-form {
   background: var(--card-bg);
   border-radius: 0.75rem;
@@ -1148,12 +1148,12 @@ html, body, #root {
   font-family: inherit;
 }
 
-/* â”€â”€â”€ Mobile Overlay â”€â”€â”€ */
+/* --- Mobile Overlay --- */
 .sidebar-overlay {
   display: none;
 }
 
-/* â”€â”€â”€ Responsive â”€â”€â”€ */
+/* --- Responsive --- */
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
@@ -1206,7 +1206,7 @@ html, body, #root {
   to { opacity: 1; }
 }
 
-/* â”€â”€â”€ Procedure Guide Styles â”€â”€â”€ */
+/* --- Procedure Guide Styles --- */
 .guide-layout {
   display: flex;
   height: calc(100vh - 3.5rem);
@@ -1438,7 +1438,7 @@ html, body, #root {
   font-weight: 500;
 }
 
-/* â”€â”€â”€ Phrases Guide Styles â”€â”€â”€ */
+/* --- Phrases Guide Styles --- */
 .phrases-container {
   padding: 1.5rem 2rem;
   overflow-y: auto;
