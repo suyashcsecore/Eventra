@@ -12,11 +12,10 @@ export function HomeModal({ open, onClose }: HomeModalProps) {
       if (e.key === 'Escape') onClose();
     };
     const onMessage = (e: MessageEvent) => {
-      if (e.data === 'eventra-about') {
+      if (e.data === 'eventra-about' || e.data === 'eventra-back') {
         onClose();
-        window.location.hash = '#statement';
-      } else if (e.data === 'eventra-back') {
-        onClose();
+        window.history.replaceState(null, '', '/');
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
     window.addEventListener('keydown', onKeyDown);
