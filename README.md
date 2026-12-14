@@ -8,11 +8,50 @@ Eventra is an intelligent campus event management and smart entry platform desig
 
 ---
 
+## Product Features
+
+### Event Management and Gate Entry
+
+- Discover campus events, filter event listings, view event details, and register for events.
+- Create and publish events directly or start from poster details extracted with Amazon Textract.
+- Manage organizers, event capacity, entry gates, participant imports, and signed QR ticket delivery.
+- Validate tickets at the gate, including offline signature checks and single-use scan handling.
+- Track gate-level attendance, notifications, live event communication, and export formula-safe attendance CSVs.
+- Support attendee registrations, certificates, public certificate verification, organizer dashboards, and administration tools.
+- Provide event-specific assistants backed by organizer-provided event knowledge.
+
+### Eventra AI Chatbot
+
+- Open the full-screen assistant from the Eventra navigation and ask about event planning, poster scanning, QR ticketing, gate check-in, analytics, authentication, or the AWS architecture.
+- Use the optional Groq Chat Completions integration. Configure `VITE_GROQ_API_KEY` and, optionally, `VITE_GROQ_MODEL` (defaults to `qwen/qwen3.8-27b`). If no key is configured or a usable response is unavailable, the chatbot falls back to its local Eventra knowledge responder.
+- `VITE_*` variables are included in browser code. Do not put a privileged production secret in `VITE_GROQ_API_KEY`; use a restricted key or move Groq requests behind a protected backend.
+- Start, switch between, and delete conversations. Zustand persists chat sessions in browser storage.
+- Explore suggested questions, Markdown-formatted replies, the four-step **Gate & Entry Guide** for the 14-operation serverless flow, and **FAQ & Support**.
+- The chat interface accepts PDF, DOC, DOCX, image, and TXT attachments and posts them to `/api/upload-resume` for text extraction; this UI depends on that endpoint being available in the deployment.
+
+### ChitChat Student Community
+
+ChitChat is available inside the embedded campus events application at `/chitchat`. It requires sign-in and checks that the account uses an eligible KIIT email address.
+
+- Browse a community feed and publish text or image posts, with hashtag formatting and post likes.
+- Create and view text, image, and video stories.
+- Discover peers by name, roll number, username, bio, or skills.
+- View and edit profiles, including profile and cover images, bio, and location; browse profile posts and media.
+- Manage followers, following, pending connection requests, and accepted connections.
+- Send direct text or image messages to connections, review recent conversations, and receive incoming-message notifications.
+
+### GatePass and Scanner Workspace
+
+- Provide organizer and attendee web experiences, shared UI components, and a Progressive Web App scanner.
+- Support offline-capable QR validation, queued check-ins, synchronization, and integration testing for the gate workflow.
+
+---
+
 ## Repository Layout
 
 | Directory | Description |
 | --- | --- |
-| `frontend/` | React 19 + TypeScript + Vite 6 web application (Eventra UI, Home Showcase, Eventra AI Chatbot) |
+| `frontend/` | React 19 + TypeScript + Vite 6 web application (Eventra UI, Home Showcase, Eventra AI Chatbot, embedded events and ChitChat app) |
 | `backend/` | Fastify 5 modular monolith (TypeScript, Node >= 22): `src/`, `tests/`, `scripts/` |
 | `gatepass/` | npm workspace: `web` (organizer/attendee app), `scanner` (offline gate PWA), `ui`, `integration` |
 | `docs/` | Architecture, modules, API (OpenAPI), database, security, and development guides |
@@ -48,10 +87,10 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Zustand**, **Clerk**, **L
 | `main.tsx` | Application entry point mounting `App` and loading global styles |
 | `App.tsx` | Main Eventra landing & About experience: hero, workflow cards, AWS architecture showcase, and desktop/mobile navigation (**Home**, **About**, **Upcoming Events**, **AI Chatbot**) |
 | `components/HomeModal.tsx` | Full-screen modal rendering `/bakery.html` with `postMessage` listeners for **About** and **Back to Eventra** navigation |
-| `components/ChatbotModal.tsx` | Modal wrapper for the Eventra AI assistant |
-| `components/ChatInterface.tsx` | Chat UI with Groq LLM integration (`VITE_GROQ_API_KEY`, `VITE_GROQ_MODEL`), local fallback responses, **Gate & Entry Guide**, and **FAQ & Support** tabs |
-| `components/ChatSidebar.tsx` | Conversation history and session switcher sidebar for the AI assistant |
-| `components/UpcomingEventsModal.tsx` | Modal wrapper for embedded event views |
+| `components/ChatbotModal.tsx` | Full-screen assistant modal with **Eventra AI**, **Gate & Entry Guide**, and **FAQ & Support** tabs |
+| `components/ChatInterface.tsx` | Event Q&A with optional Groq integration, local knowledge fallback, suggested prompts, Markdown replies, and conversation input |
+| `components/ChatSidebar.tsx` | New chat, recent conversation switching/deletion, and navigation between chatbot tabs |
+| `components/UpcomingEventsModal.tsx` | Modal wrapper for the embedded campus events application |
 | `store/chatStore.ts` | Zustand state store managing chat sessions, messages, and active tabs |
 | `lib/eventraKnowledge.ts` | Structured Eventra domain knowledge base used for offline/fallback AI responses |
 | `lib/motionKit.ts` | Scroll-reveal and interactive animation utilities |
@@ -59,6 +98,7 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Zustand**, **Clerk**, **L
 | `styles/chatbot.css` | Scoped `.chatbot-root` styles isolated from `onda.css` |
 | `utils/sanitize.ts` | DOMPurify-based HTML/Markdown sanitization for rendered AI responses |
 | `public/bakery.html` | Interactive campus Home showcase page |
+| `public/elabs/index.html` | Embedded campus event application, including the ChitChat student community |
 | `vercel.json` | Proxies `/api/:path*` to the backend API and handles SPA fallback routing |
 
 ### Run Frontend Locally
