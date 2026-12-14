@@ -1,16 +1,65 @@
-# Campus Events Platform
+# Eventra — Campus Events & Smart Entry Platform
 
-Skeleton for a campus event management and intelligent entry platform: event publishing, poster-to-event extraction, QR ticketing, offline-capable gate scanning, live communication, per-event AI assistant, analytics and administration.
+- **Live App:** https://eventra-phi-eight.vercel.app
 
-> **Status: architecture skeleton plus one working serverless flow.** The gate flow (create event and gates, import participants, issue and email QR tickets, scan once, live headcount, attendance CSV) is implemented on AWS Lambda + DynamoDB + Cognito + KMS + SES and tested against DynamoDB Local; see [`infrastructure/sam/README.md`](infrastructure/sam/README.md). It has **not been deployed**. Everything else is still specified only.
->
-> The rest of this text describes the skeleton. Boundaries, contracts, database schema, security design and test scaffolding exist. Business logic does not. Every business endpoint is specified and answers `501 NOT_IMPLEMENTED`. See [what is and is not implemented](#what-is-implemented).
+## Project Summary
 
-The product name is configurable (`PLATFORM_NAME`); the repository name is neutral.
+Eventra is an intelligent campus event management and smart entry platform designed to streamline the entire event lifecycle—from AI-powered poster-to-event creation and event discovery to KMS-signed QR ticketing, offline-capable gate scanning, live communication, a per-event AI assistant, analytics, and administration. It combines a React + TypeScript web frontend, a Fastify 5 modular monolith backend, and an AWS serverless gate-entry pipeline.
 
-## Modules
+---
 
-All eleven modules are part of the product architecture and are documented equally in [`docs/modules/MODULES.md`](docs/modules/MODULES.md).
+## Repository Layout
+
+```text
+frontend/        React 19 + TypeScript + Vite 6 web application (Eventra UI, Home Showcase, AI Chatbot)
+backend/         Fastify 5 modular monolith (TypeScript, Node >= 22): src/, tests/, scripts/
+gatepass/        npm workspace: web (organizer/attendee app), scanner (gate PWA), ui, integration
+docs/            architecture, modules, api (OpenAPI), database, security, development
+infrastructure/  database (SQL migrations), aws (policy templates), sam (Lambda), deployment, docker-compose.yml
+```
+
+---
+
+## Frontend (`frontend/`)
+
+Built with **React 19**, **TypeScript**, **Vite 6**, **Zustand**, **Clerk**, **Lucide React**, and **DOMPurify** (`frontend/package.json`):
+
+- **About & Platform Overview (`src/App.tsx`, `src/onda.css`, `src/motionKit.ts`):**
+  - Full-page Eventra overview showcasing the end-to-end event lifecycle, smart gate workflows, and AWS architecture cards.
+  - Responsive desktop and mobile navigation (**Home**, **About**, **Upcoming Events**, **AI Chatbot**).
+- **Home Showcase (`src/components/HomeModal.tsx`, `public/bakery.html`):**
+  - Interactive campus showcase modal with embedded **About** and **Back to Eventra** navbar actions that smoothly return to the top of the About page.
+- **Eventra AI Chatbot (`src/components/ChatbotModal.tsx`, `ChatInterface.tsx`, `ChatSidebar.tsx`, `src/data/eventraKnowledge.ts`, `src/styles/chatbot.css`):**
+  - Scoped dark-theme AI assistant powered by **Groq** (`VITE_GROQ_API_KEY`, `VITE_GROQ_MODEL`) with automatic local knowledge-base fallback.
+  - Includes **Gate & Entry Guide** and **FAQ & Support** tabs for attendees, volunteers, and organizers.
+- **Upcoming Events:**
+  - Directs users to the live campus event registration & discovery portal.
+- **API Routing (`frontend/vercel.json`):**
+  - Proxies `/api/:path*` to `https://eventra-backend-kuxl.onrender.com/api/:path*` and handles SPA fallback routing.
+
+### Run Frontend Locally
+
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # TypeScript check + Vite production build -> dist/
+npm run preview  # Preview production build locally
+```
+
+---
+
+## Backend (`backend/`)
+
+Fastify 5 modular monolith in TypeScript (`backend/src`), targeting **Node >= 22**:
+
+- **Entry Points:** `src/app.ts` (Fastify app factory), `src/server.ts` (HTTP server), `src/lambda.ts` (AWS Lambda handler via `@fastify/aws-lambda`), and `src/vercel-entry.ts` (serverless entry).
+- **Core Request Pipeline:** Auth guard (`aws-jwt-verify` for Cognito JWTs), role check, Zod schema validation, resource ownership hook, rate limiting (`@fastify/rate-limit`), security headers (`@fastify/helmet`), CORS (`@fastify/cors`), and standardized error envelopes.
+- **Database & Migrations:** PostgreSQL (`pg`) with local migration runner (`npm run db:migrate`) and in-memory/PGlite test support (`@electric-sql/pglite` + `vitest`).
+
+### Modules
+
+All eleven modules are documented in [`docs/modules/MODULES.md`](docs/modules/MODULES.md):
 
 | # | Module | Code |
 | --- | --- | --- |
@@ -26,29 +75,33 @@ All eleven modules are part of the product architecture and are documented equal
 | 10 | Administration & Moderation | `backend/src/modules/administration` |
 | 11 | Security, Infrastructure & Operations | `backend/src/middleware`, `infrastructure/` |
 
-## Repository layout
+### Serverless Gate Flow (`backend/src/modules/gates/gate-flow.ts`)
 
-```
-backend/         Fastify modular monolith (TypeScript): src/, tests/, scripts/. See backend/README.md
-gatepass/        npm workspace: web (organizer/attendee app), scanner (gate PWA), ui, integration
-frontend/        reserved for the future UI; intentionally empty
-docs/            architecture, modules, api (OpenAPI), database, security, development
-infrastructure/  database (SQL migrations), aws (policy templates), sam (Lambda), deployment, docker-compose.yml (local PostgreSQL)
-```
+Implements 14 end-to-end operations on **AWS Lambda + DynamoDB + Cognito + KMS + SES**:
+- Create events and gates, import participants, issue and email KMS-signed QR tickets, single-use gate scanning, live headcount tracking, scanner-device endpoints, and attendance CSV export.
 
-Inside `backend/src`: `config/`, `database/`, `middleware/`, `shared/`, and `modules/` (one folder per module, plus `platform` for module 11), with entry points `app.ts`, `server.ts`, `lambda.ts`.
-
-## Quick start
+### Backend Scripts & Local Setup
 
 ```bash
 cd backend
 npm install
 cp .env.example .env          # review values; contains no secrets
-npm run verify                # repo checks, cycles, typecheck, tests
+npm run verify                # repo checks, circular dependency check, typecheck, and vitest suite
 npm run dev                   # http://localhost:3000/health, restarts on file changes
+npm run build                 # esbuild bundle -> dist/server.js
+npm run openapi               # regenerate OpenAPI specs in docs/api/openapi/
 ```
 
 Details: [`backend/README.md`](backend/README.md), [`docs/development/ENVIRONMENT_SETUP.md`](docs/development/ENVIRONMENT_SETUP.md), [`docs/development/DEVELOPMENT_GUIDE.md`](docs/development/DEVELOPMENT_GUIDE.md).
+
+---
+
+## GatePass Workspace (`gatepass/`) & Infrastructure (`infrastructure/`)
+
+- **`gatepass/`:** npm workspace containing `web` (organizer/attendee app), `scanner` (offline-capable gate PWA), `ui`, and `integration`.
+- **`infrastructure/`:** SQL migrations, AWS IAM/policy templates, SAM Lambda templates (`infrastructure/sam/README.md`), deployment configs, and `docker-compose.yml` for local PostgreSQL.
+
+---
 
 ## Documentation
 
@@ -64,12 +117,9 @@ Details: [`backend/README.md`](backend/README.md), [`docs/development/ENVIRONMEN
 | [IMPLEMENTATION_ROADMAP](docs/development/IMPLEMENTATION_ROADMAP.md) | Suggested build sequence (dependency-driven, not priority-driven) |
 | [ENVIRONMENT_SETUP](docs/development/ENVIRONMENT_SETUP.md) | Tooling, environment variables, local database |
 
-## What is implemented
+---
 
-Real and tested: configuration loading, the API request pipeline (auth guard, role check, validation, ownership hook, rate limiting, error envelope, security headers), `/health` and `/ready`, QR token sign/verify (Ed25519, WebCrypto), poster-extraction validation, event lifecycle table, knowledge-ingestion gate, CSV export escaping, the SQL schema and its invariants.
+## Implementation Status
 
-Serverless gate flow (14 operations, listed in `backend/src/modules/gates/gate-flow.ts`): DynamoDB single table, Cognito access-token verification (identity and roles come only from the verified token), ownership from the table, KMS-signed tickets, SES email, scanner-device endpoints. Specified only (HTTP 501): every other endpoint listed in OpenAPI. No identity-provider, OCR, AI, email, KMS or S3 adapter exists; interfaces for them are defined. Nothing has been deployed.
-
-Unimplemented behaviour that tests will eventually cover is listed as `it.todo` in `backend/tests/pending/`.
-
-The earlier web and scanner client code (React/Vite) was removed from the tree for the backend restructure; it remains in git history (commit `4fd815e`, `apps/web`, `apps/scanner`, `packages/ui`).
+- **Implemented & Tested:** Configuration loading, API request pipeline (auth guard, role check, validation, ownership hook, rate limiting, error envelope, security headers), `/health` and `/ready`, QR token sign/verify (Ed25519, WebCrypto), poster-extraction validation, event lifecycle table, knowledge-ingestion gate, CSV export escaping, SQL schema and invariants, the 14-operation serverless gate flow (`backend/src/modules/gates/gate-flow.ts`), and the full Eventra web frontend (`frontend/`).
+- **Specified (HTTP 501):** Remaining OpenAPI endpoints have contracts, schemas, and pending tests (`backend/tests/pending/`).
